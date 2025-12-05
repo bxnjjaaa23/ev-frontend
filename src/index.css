@@ -1,13 +1,236 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+:root {
+  --fade-duration: 0.8s;
+  --fade-delay: 0.1s;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+body {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: #f5f5f5;
+  color: #222;
+}
+
+.price,
+.product-price {
+  color: #000 !important;
+  font-weight: 600;
+}
+
+a p,
+a h4,
+a h3,
+a h5 {
+  color: #000 !important;
+}
+
+.main-layout {
+  animation: fadeIn var(--fade-duration) ease var(--fade-delay) both;
+}
+
+.main-layout__content > * {
+  animation: fadeUp var(--fade-duration) ease both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes subtlePulse {
+  0% {
+    transform: translateY(0);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  }
+  50% {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+  }
+  100% {
+    transform: translateY(0);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeUp 0.5s ease both;
+}
+
+.card:hover {
+  animation: subtlePulse 0.8s ease forwards;
+}
+
+.btn {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+}
+
+.catalog-nav {
+  flex-wrap: wrap;
+}
+
+.catalog-nav button {
+  min-width: 140px;
+}
+
+.profile-container {
+  max-width: 820px;
+}
+
+.profile-card {
+  background: linear-gradient(145deg, #ffffff, #f3f3f3);
+}
+
+.profile-avatar {
+  color: #2f2f2f;
+}
+
+.profile-info-item {
+  padding: 0.75rem 1rem;
+  background: #f9f9f9;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  min-height: 90px;
+}
+
+.profile-payments .btn {
+  border-radius: 999px;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.admin-page {
+  max-width: 1100px;
+}
+
+.admin-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.75rem;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+}
+
+.admin-form input,
+.admin-form select,
+.admin-form textarea {
+  margin-bottom: 1rem;
+  border-radius: 12px;
+}
+
+.admin-pill {
+  background: #111;
+  color: #fff;
+  padding: 0.8rem 1.5rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.admin-pill:hover {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.admin-table .table {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.08);
+}
+
+.admin-table thead {
+  background: #f7f7f9;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.admin-table__image {
+  width: 55px;
+  height: 55px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.admin-table__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.order-detail {
+  background: #f9f9f9;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+}
+
+.seller-panel__header {
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.seller-table .table {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.seller-table thead {
+  background: #f7f8fb;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.seller-table__image {
+  width: 70px;
+  height: 70px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.seller-table__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.seller-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 576px) {
+  .catalog-nav {
+    justify-content: flex-start;
+    gap: 0.75rem;
+  }
+
+  .catalog-nav button {
+    flex: 1 1 calc(50% - 0.75rem);
+    min-width: 120px;
+  }
 }
