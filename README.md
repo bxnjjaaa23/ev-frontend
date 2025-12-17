@@ -1,70 +1,87 @@
-# Getting Started with Create React App
+JBG Market – Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Frontend de la aplicación JBG Market, desarrollada en React, como parte del proyecto semestral de la asignatura Desarrollo Fullstack II.
+La aplicación permite a los usuarios registrarse, iniciar sesión, visualizar productos, realizar compras y acceder a funcionalidades según su rol (Administrador, Vendedor o Cliente).
 
-## Available Scripts
+El frontend consume una API REST desplegada en AWS EC2, asegurando un funcionamiento 100% en la nube.
 
-In the project directory, you can run:
+Tecnologías Utilizadas
 
-### `npm start`
+React (Create React App)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+JavaScript (ES6+)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Context API para manejo de estado global
 
-### `npm test`
+Arquitectura Atomic Design para componentes reutilizables
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+CSS y Media Queries para diseño responsivo
 
-### `npm run build`
+Postman para pruebas de integración con la API
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Jest / React Testing Library para pruebas unitarias
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Arquitectura y Despliegue
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Frontend: React
 
-### `npm run eject`
+Backend: Node.js / Express (API REST)
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Base de Datos: PostgreSQL
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Infraestructura: AWS EC2
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+IP Pública Estática (Elastic IP): 3.213.231.73
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+El frontend consume la API REST desplegada en la nube, no utiliza localhost en producción.
 
-## Learn More
+Scripts Disponibles
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+En el directorio del proyecto puedes ejecutar:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+npm start
 
-### Code Splitting
+Ejecuta la aplicación en modo desarrollo.
+Por defecto se abre en:
+http://localhost:3000
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+npm test
 
-### Analyzing the Bundle Size
+Ejecuta las pruebas unitarias utilizando Jest y React Testing Library.
+Incluye pruebas de:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Formularios (Login)
 
-### Making a Progressive Web App
+Navbar y roles
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Carrito de compras
 
-### Advanced Configuration
+Contextos globales
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Tema claro / oscuro
 
-### Deployment
+npm run build
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+Genera la versión de producción del frontend en la carpeta build/, optimizada y lista para ser desplegada en un entorno cloud.
 
-### `npm run build` fails to minify
+Seguridad
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Autenticación mediante JWT
+
+Acceso a funcionalidades según rol del usuario
+
+Rutas protegidas consumiendo la API de forma segura
+
+Testing
+
+El proyecto incluye pruebas unitarias enfocadas en:
+
+Componentes críticos de la interfaz
+
+Flujo de login
+
+Visualización del carrito
+
+Acceso a panel administrativo
+
+Manejo de estado global con Context API
